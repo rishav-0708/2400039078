@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+        .form-box {
+            width: 300px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+
+    <!-- Step 1 -->
+    <div id="step1">
+        <h3>Step 1: Student Details</h3>
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter Email">
+        <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" style="display:none;">
+        <h3>Step 2: Summary</h3>
+        <p><b>Name:</b> <span id="showName"></span></p>
+        <p><b>Email:</b> <span id="showEmail"></span></p>
+        <button onclick="backStep()">Back</button>
+    </div>
+
+</div>
+
+<script>
+    function nextStep() {
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+
+        document.getElementById("showName").innerText = name;
+        document.getElementById("showEmail").innerText = email;
+
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "block";
+    }
+
+    function backStep() {
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step1").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
